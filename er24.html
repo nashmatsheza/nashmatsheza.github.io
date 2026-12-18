@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: ER24 Appliances website | Nash Matsheza</title>
+<meta name="description" content="Case study: a WordPress website for an appliance repair business, built around clear calls to action to generate leads alongside WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--bg:#0b0b0b;--panel:#161616;--card:#1a1a1a;--line:#2a2a2a;--ink:#f2f2f0;--muted:#a3a3a0;--lime:#d4f54a;
+--head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
+body{overflow-wrap:break-word;margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--body);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(clamp(24px,4vw,64px),env(safe-area-inset-left)) 0 max(clamp(24px,4vw,64px),env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:.02em;margin:0;line-height:1}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:72px 0}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);margin-bottom:22px}
+.hero p{max-width:30em;color:var(--muted);margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill{display:inline-block;background:var(--lime);color:#0b0b0b;font-weight:600;font-size:15px;padding:12px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:var(--body)}
+.pill:hover{filter:brightness(.92)}
+.ghost{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-weight:600;font-size:15px;padding:11px 24px;border-radius:999px;text-decoration:none}
+.ghost:hover,.icon:hover{border-color:var(--lime);color:var(--lime)}
+.icon{display:inline-grid;place-items:center;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;color:var(--ink)}
+.icon svg{width:20px;height:20px;fill:currentColor}
+.photo{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#1b2a3a,#2b1a2a);border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.photo span{font:400 5rem var(--head);color:#ffffff33}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:12px}
+.lede{color:var(--muted);max-width:34em;margin:0 0 44px}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--lime);color:#0b0b0b;padding:12px 18px;border-radius:6px;font-weight:600;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:49}
+.logo{font:400 1.3rem var(--head);letter-spacing:.08em;text-decoration:none;padding:8px 0}
+#menu a{display:inline-block;margin-left:26px;padding:10px 0;font-size:15px;text-decoration:none;color:var(--muted)}
+#menu a:hover{color:var(--lime)}
+.menu-btn{display:none;width:48px;height:48px;place-items:center;background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer}
+.bars{width:22px;height:16px;display:grid;align-content:space-between}
+.bars i{display:block;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.status{margin:0;min-height:1.5em;font-size:15px}
+.status.ok{color:var(--lime)}.status.err{color:#ff9a8a}
+@media(max-width:700px){
+  #menu a{margin:0 18px 0 0}
+  .js .menu-btn{display:inline-grid}
+  .js #menu{display:none;position:absolute;left:0;right:0;top:100%;margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;z-index:20}
+  .js #menu.open{display:grid}
+  .js #menu a{margin:0;padding:15px 16px;font-size:17px;color:var(--ink);border-radius:6px}
+  .js #menu a:hover,.js #menu a:focus-visible{background:#222;color:var(--lime)}
+}
+@media(prefers-reduced-motion:reduce){.bars i{transition:none}}
+
+/* Cards (projects and experience) */
+.card{position:relative;background:var(--card);border-top:6px solid var(--lime);border-radius:10px;padding:28px}
+.proj{padding-top:60px;margin-bottom:32px}
+.proj .inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.proj img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line)}
+.ph{display:grid;min-height:200px;border:1px solid var(--line);border-radius:4px;background:#101010}
+.ph>*{grid-area:1/1}
+.ph span{place-self:center;color:var(--muted);font-size:14px}
+.ph img{border:0;align-self:start}
+.tag{position:absolute;top:20px;left:28px;font-size:12px;background:#000;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted)}
+.proj h3{font-size:2rem;margin-bottom:10px}
+.proj p{color:var(--muted);margin:0 0 20px}
+dl{margin:0 0 20px;font-size:14.5px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+dl div:last-child{border-bottom:1px solid var(--line)}
+dt{color:var(--muted)} dd{margin:0;text-align:right;min-width:0}
+.more{color:var(--lime);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.cards{display:grid;gap:32px}
+ul.pts{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px;max-width:48em}
+ul.pts li{padding:3px 0}
+
+.ach{list-style:none;padding:0;margin:0}
+.split .lede{margin:0 0 24px}
+.xp{padding:0 0 40px}
+.xp+.xp{padding-top:40px;border-top:1px solid var(--line)}
+.xp:last-child{padding-bottom:0}
+.xp header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.xp h3{font:400 1.3rem/1.3 var(--body);letter-spacing:0}
+.xp header span{color:var(--muted);font-size:15.5px}
+.xp .co{margin:2px 0 14px;color:var(--lime);font-size:15.5px}
+.ach li{padding:16px 0;border-top:1px solid var(--line);color:var(--muted)}
+.ach li:last-child{border-bottom:1px solid var(--line)}
+.ach b{color:var(--ink);font-weight:600}
+.split,.about,.connect{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:48px;align-items:start}
+.about h3{font-size:1.5rem;margin:30px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-size:14.5px}
+form{display:grid;gap:14px;max-width:680px}
+label{font-size:14px;color:var(--muted);display:grid;gap:6px}
+input,textarea{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:11px 12px;font:300 16px var(--body);width:100%}
+textarea{min-height:130px;resize:vertical}
+.mail{color:var(--lime)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:780px){.hero,.proj .inner,.split,.about,.connect{grid-template-columns:1fr;gap:28px}.hero{padding:40px 0}.photo{max-width:340px}section{padding:52px 0}.proj .inner{gap:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+.back{display:inline-block;margin:36px 0 20px;color:var(--lime);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.kicker{display:inline-block;font-size:12px;background:#000;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted);margin-bottom:18px}
+.cs-hero h1{font-size:clamp(2.4rem,6.5vw,4.8rem);margin-bottom:20px;max-width:14em}
+.cs-hero .lede{margin-bottom:40px;font-size:1.15rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 56px}
+.facts div{display:block;padding:20px 24px 20px 0;border:0}
+.facts dt{font-size:13px;color:var(--muted);margin-bottom:4px}
+.facts dd{text-align:left;font-size:16px}
+.cs p{margin:0 0 16px;color:var(--muted);max-width:42em}
+.cs ul.pts{font-size:17px;max-width:42em}
+.cs ul.pts ul{margin-top:6px;padding-left:20px}
+.cs ul.pts li{padding:5px 0}
+.end{padding:56px 0 72px;border-top:1px solid var(--line)}
+.end p{color:var(--muted);max-width:36em;margin:0 0 24px}
+.shotc{margin:0 0 28px}
+.facts.card{border:0;border-top:6px solid var(--lime);padding:8px 12px;margin:0 0 56px;grid-template-columns:repeat(4,1fr)}
+.facts.card div{padding:20px 22px;border:0}
+.facts.card div+div{border-left:1px solid var(--line)}
+@media(max-width:1000px){.facts.card{grid-template-columns:1fr 1fr}.facts.card div:nth-child(3){border-left:0}.facts.card div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.facts.card{grid-template-columns:1fr}.facts.card div:nth-child(n){border-left:0}.facts.card div+div{border-top:1px solid var(--line)}}
+.shotc img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="logo" href="index.html">NASH MATSHEZA</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav id="menu" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+</header>
+
+<main id="main" class="cs">
+<div class="cs-hero">
+  <a class="back" href="index.html#work">&larr; Back to projects</a><br>
+  <span class="kicker">Case study</span>
+  <h1>ER24 APPLIANCES: LEAD-GENERATION WEBSITE</h1>
+  <p class="lede">Designed, built and launched on my own in about two weeks: a website that gives an appliance repair business a professional online presence and turns visitors into leads, alongside WhatsApp.</p>
+  <div class="shotc"><img src="images/er24appliances.co.za.png" alt="ER24 Appliances website"></div>
+  <dl class="facts card"><div><dt>Role</dt><dd>Designer and developer, end to end</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Duration</dt><dd>About 2 weeks, from design to launch</dd></div><div><dt>Tools</dt><dd>WordPress, Elementor, CSS</dd></div></dl>
+</div>
+
+<section id="overview" aria-labelledby="h-overview"><div class="split">
+  <h2 id="h-overview">OVERVIEW</h2>
+  <div><p>ER24 Appliances is an appliance repair business in Johannesburg. They asked for a website to connect with their customers. I took the project on my own, from design through to build and launch.</p></div>
+</div></section>
+
+<section id="challenge" aria-labelledby="h-challenge"><div class="split">
+  <h2 id="h-challenge">THE CHALLENGE</h2>
+  <div><p>The client wanted online visibility and to come across as established yet approachable. They also wanted the website to bring in leads of its own, rather than relying only on WhatsApp.</p></div>
+</div></section>
+
+<!-- CHECK: confirm the third point matches what you built (e.g. enquiry form, click-to-call). Edit it to be specific. -->
+<section id="approach" aria-labelledby="h-approach"><div class="split">
+  <h2 id="h-approach">MY APPROACH</h2>
+  <ul class="pts"><li>Designed the site and built it in WordPress and Elementor, around clear calls to action so visitors can see straight away how to get in touch.</li><li>Balanced a professional, established look with a friendly, approachable feel.</li><li>Shaped the contact journey so the website can generate leads in its own right, alongside WhatsApp.</li></ul>
+</div></section>
+
+<!-- ADD: one real result if you have it, e.g. enquiries received, calls or form submissions. -->
+<section id="outcome" aria-labelledby="h-outcome"><div class="split">
+  <h2 id="h-outcome">OUTCOME</h2>
+  <ul class="pts"><li>Designed, built and launched the site on my own in about two weeks.</li><li>A live website that gives the business a professional online presence.</li><li>A clear route for customers to make contact, and for the business to capture website leads.</li></ul>
+</div></section>
+
+<section id="lessons" aria-labelledby="h-lessons"><div class="split">
+  <h2 id="h-lessons">WHAT I TOOK FROM IT</h2>
+  <ul class="pts"><li>For a local service business, the site should make the next step obvious. Clear calls to action matter more than clever design.</li><li>Owning a project end to end, from design to launch, keeps decisions quick and the result consistent.</li>
+    <li>A website works best alongside the channels customers already use, like WhatsApp, rather than replacing them.</li></ul>
+</div></section>
+
+</main>
+
+<footer>© Tinashe Matsheza</footer>
+</div>
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu'),head=document.querySelector('header.top');
+  function set(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');menu.classList.toggle('open',o)}
+  btn.addEventListener('click',function(){set(btn.getAttribute('aria-expanded')!=='true')});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus()}});
+  document.addEventListener('click',function(e){if(!head.contains(e.target))set(false)});
+  matchMedia('(min-width:701px)').addEventListener('change',function(e){if(e.matches)set(false)});
+})();
+</script>
+</body>
+</html>
